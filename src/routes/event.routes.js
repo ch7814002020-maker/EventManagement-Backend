@@ -1,0 +1,12 @@
+const router = require('express').Router();
+const controller = require('../controllers/event.controller');
+const validate = require('../middleware/validate');
+const { eventBody, eventId, listQuery } = require('../validators/event.validator');
+const id = validate(eventId, 'params');
+router.get('/', validate(listQuery, 'query'), controller.list);
+router.get('/:id', id, controller.get);
+router.post('/', validate(eventBody), controller.create);
+router.put('/:id', id, validate(eventBody), controller.update);
+router.patch('/:id/publish', id, controller.publish);
+router.patch('/:id/unpublish', id, controller.unpublish);
+module.exports = router;

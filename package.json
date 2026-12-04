@@ -1,0 +1,11 @@
+{
+  "name": "event-management-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Event management REST API",
+  "main": "src/server.js",
+  "scripts": {"start": "node src/server.js", "dev": "nodemon src/server.js", "test": "node --test"},
+  "engines": {"node": ">=20"},
+  "dependencies": {"express": "^5.1.0", "mongoose": "^8.19.0", "joi": "^17.13.3", "dotenv": "^16.6.1", "swagger-ui-express": "^5.0.1", "helmet": "^8.1.0", "cors": "^2.8.5"},
+  "devDependencies": {"nodemon": "^3.1.10"}
+}
